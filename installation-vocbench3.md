@@ -17,3 +17,9 @@ cd vocbench3/semanticturkey-7.0/bin
 sudo chmod +x karaf setenv shell start status stop
 ```
 
+Note that VocBench3 is not installed as a permanently running service.
+It only runs during execution of the following command:
+
+```bash
+sudo /opt/vocbench3/semanticturkey-7.0/bin/karaf
+```

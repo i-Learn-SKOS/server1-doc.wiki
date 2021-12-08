@@ -29,3 +29,14 @@ tools and apps used or created by IDLab, in the context of the  i-Learn project.
 
 * Optional: [Using VocBench3](using-vocbench3)
 
+## Summary of installed services
+
+### Globally available
+* Skosmos web interface: <https://ilearn.ilabt.imec.be/Skosmos/>
+* Fuseki SPARQL endpoint: <https://ilearn.ilabt.imec.be/skosmos/sparql>
+* skos API web interface: <https://ilearn.ilabt.imec.be/skos-api>
+* skos API query endpoints (example: GraphQL-LD): <https://ilearn.ilabt.imec.be/skos-api/v1/graphqlld>
+
+### Available inside IDLab VPN only
+* Fuseki web interface: <http://ilearn.privatedmz:3030>
+* Vocbench web interface (optional): <http://ilearn.privatedmz:1979/vocbench3/>
