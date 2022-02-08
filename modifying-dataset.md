@@ -69,20 +69,33 @@ Make sure the vocabulary is present in Fuseki.
 Add an entry to `/var/www/html/Skosmos/config.ttl`, below `# Skosmos vocabularies`,
 to describe and link the new vocabulary, e.g.: 
 ```
-:trm a skosmos:Vocabulary, void:Dataset ;
-    dc:title "Termenlijst schema"@nl ;
-    skosmos:shortName "TRM";
-    dc:subject :cat_general ;
-    void:uriSpace "http://ilearn.ilabt.imec.be/vocab/trm/";
+:myway a skosmos:Vocabulary, void:Dataset ;
+    dc:title "Alle concepten gecombineerd"@nl ;
+    skosmos:shortName "MYWAY";
+    dc:subject :cat_myway ;
+    void:uriSpace "http://ilearn.ilabt.imec.be/vocab/";
     skosmos:language "nl";
     skosmos:defaultLanguage "nl";
     skosmos:showTopConcepts true ;
     skosmos:fullAlphabeticalIndex true ;
-    void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> ;
-    skosmos:sparqlGraph <http://ilearn.ilabt.imec.be/vocab/trm/> .
+    skosmos:groupClass skos:Collection ;
+    void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> .
 ```
-The property `skosmos:sparqlGraph` is the link from Skosmos to the Fuseki graph.
- 
+
+The property `skosmos:groupClass` is only needed if the "Groups" tab is wanted in the display.
+
+The property `skosmos:sparqlGraph` is the link from Skosmos to the Fuseki graph. Delete this triple to refer to the default graph.
+
+The property `dc:subject` must have an object that is defined lower in the file, e.g.:
+```
+:cat_myway a skos:Concept ;
+    skos:topConceptOf :categories ;
+    skos:inScheme :categories ;
+    skos:prefLabel "MyWay concepts"@en,
+        "MyWay concepten"@nl
+.
+```
+
 ## Disable a vocabulary in Skosmos
 
 * Temporary: preceed all lines of the vocabulary entry in `/var/www/html/Skosmos/config.ttl` with a comment sign `#`.

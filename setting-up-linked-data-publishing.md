@@ -1,4 +1,4 @@
-# Setting up Linked Data Publising
+# Setting up Linked Data Publishing
 
 Once you have a working SKOSMOS installation, we can use it to correctly publish the SKOS.
 We follow https://github.com/NatLibFi/Skosmos/wiki/ServingLinkedData
@@ -26,8 +26,11 @@ Restart apache
 service apache2 restart 
 ```
 
-## Result
+### Result
 URI's starting with `http://ilearn.ilabt.imec.be/vocab/` are rendered by our Skosmos endpoint.
+
+### Remark
+See also [here](installation-apache.md#https) for https enhancement of this principle.
 
 ## Adapt SKOS concept scheme base URIs
 
