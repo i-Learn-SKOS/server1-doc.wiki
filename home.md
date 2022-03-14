@@ -12,6 +12,11 @@ tools and apps used or created by IDLab, in the context of the  i-Learn project.
 > - the fact that **the server is behind a reverse proxy**
 > - the fact that **a gitlab server with docker image registry capabilities is at our disposal** to store docker images create in this project
 
+> Next to the production server described above, there is also a development server.
+> Replace all occurrences of **ilearn** with **ilearn-dev** when using the development server.
+> One thing will work on the development server: URI dereferencing of concepts defined in the namespace `http://ilearn.ilabt.imec.be`.
+> These will go to the production server anyway...
+> 
 ## Installation and setup
 
 * [Server info](server-info)

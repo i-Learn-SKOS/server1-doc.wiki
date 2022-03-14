@@ -51,7 +51,7 @@ sudo docker login gitlab.ilabt.imec.be:4567
 # get the image
 sudo docker pull gitlab.ilabt.imec.be:4567/knows/projects/i-learn/skos-api:latest
 # start it (and make it survive a system reboot)
-sudo docker run -d -p 3000:3000 --restart unless-stopped gitlab.ilabt.imec.be:4567/knows/projects/i-learn/skos-api:latest
+sudo docker run -d -p 3000:3000 --add-host=host.docker.internal:host-gateway --restart unless-stopped gitlab.ilabt.imec.be:4567/knows/projects/i-learn/skos-api:latest
 # test it
 curl localhost:3000
 # bye

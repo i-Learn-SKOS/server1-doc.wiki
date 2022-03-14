@@ -14,3 +14,5 @@ sudo apt update
 sudo apt-get install docker-ce docker-ce-cli containerd.io
 sudo docker run hello-world
 ```
+
+Note: due to the use of the docker run command option `--add-host=host.docker.internal:host-gateway` used in this project, docker server needs to be at least version 20.10.

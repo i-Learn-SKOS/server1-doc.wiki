@@ -2,6 +2,8 @@
 
 ## Specifications
 
+### Production server
+
 * Ubuntu 18.04 LTS 
 * 16 GB RAM 
 * 200 GB HD 
@@ -16,6 +18,14 @@
   * ports: ssh (22), http (80), http (443), http (8443), http (*)
   * DNS: ilearn.privatedmz
   * IPv4: 10.10.160.67
- 
+
+### Development server
+
+Same as production server, but:
+
+`ilearn` --> `ilearn-dev`
+
+`10.10.160.67` --> `10.10.160.84`
+
 
  
