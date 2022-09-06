@@ -44,7 +44,14 @@ as set up in our [generic installation](installation-generic).
 
 ## Create and configure a database and text index
 
+Complete the procedure as described for the database named **skosmos**.
+
+> The latest database version is named **skosmos** by convention.
+> For every previous version of the database that is kept, repeat the procedure,
+> but replace **skosmos** with **skosmosVx** (where x is the version number).
+
 Option A below was chosen.
+
 
 ### A. Creating the database using the Fuseki web interface
 
