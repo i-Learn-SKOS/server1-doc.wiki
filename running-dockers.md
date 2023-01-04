@@ -1,5 +1,7 @@
 # Running docker(s)
 
+This page is relevant for deploying and running the SKOS api, as it runs as a docker container on the server.
+
 ## Setup apache reverse proxy so that the docker(s) can be accessed from the outside world through port 80
 
 Be sure to have proxy enabled
@@ -38,6 +40,8 @@ service apache2 restart
 ### Update image(s) and run container(s)
 
 > This is **IDLAB SPECIFIC** because of the assumed docker image registry capabilities of our gitlab server.
+
+> When logging in to the gitlab.ilabt.imec.be docker registry, you'll be asked for your username and password (= gitlab personal access token with at least read_registry scope). 
 
 ***Option 1: Individual commands (for illustration only; prefer Option 2)***
 

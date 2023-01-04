@@ -7,12 +7,19 @@ In a setup not using Skosmos, simply skip the Skosmos related sections.
 
 ## Environment (Fuseki)
 
-All vocabularies are contained in one [dataset](http://ilearn.privatedmz:3030/dataset.html), named `skosmos`.
+For each [Fuseki dataset](http://ilearn.privatedmz:3030/dataset.html), Fuseki provides one SPARQL endpoint.
 
-In this dataset, vocabularies can be stored in **named graphs**.
+Skosmos displays vocabularies of the Fuseki dataset named `skosmos`.
+
+The SKOS api application supports multiple versions of the vocabularies. 
+- The latest version is read from the Fuseki dataset named `skosmos`.
+- Previous versions are read from Fuseki datasets such as `skosmosV1`.
+
+In any dataset, vocabularies can be stored in **named graphs**.
+
 In addition, one vocabulary can be stored in the **default graph**.
 
-Note that in order to be accessible by Skosmos, vocabularies need to be stored as **named graphs**.
+The SKOS api application reads the **default graph**.
 
 ## Environment (Skosmos)
 
@@ -55,7 +62,7 @@ More properties are explained [here](https://github.com/NatLibFi/Skosmos/wiki/Vo
 Have a vocabulary available as an RDF file (e.g. in Turtle format) on your local computer.
 
 Upload the file to a named graph (or the default graph) in [Fuseki](http://ilearn.privatedmz:3030/dataset.html), tab `upload files`.
-By convention, the graph name is the vocabulary's URI namespace, e.g. `http://ilearn.ilabt.imec.be/vocab/trm/`.
+By convention, the name (of a named graph) is the vocabulary's URI namespace, e.g. `http://ilearn.ilabt.imec.be/vocab/trm/`.
 
 * Always check if the named graph (or the default graph) is not in use yet. This can be found in the `edit` tab: `list current graphs`.
 * If the named graph name (or the default graph) is in use, the vocabulary may have been added earlier and should be deleted first in order to avoid inconsistencies.
@@ -98,7 +105,7 @@ The property `dc:subject` must have an object that is defined lower in the file,
 
 ## Disable a vocabulary in Skosmos
 
-* Temporary: preceed all lines of the vocabulary entry in `/var/www/html/Skosmos/config.ttl` with a comment sign `#`.
+* Temporary: prepend all lines of the vocabulary entry in `/var/www/html/Skosmos/config.ttl` with a comment sign `#`.
 
 * Permanently: remove the entire vocabulary entry from `/var/www/html/Skosmos/config.ttl`.
 
@@ -109,7 +116,6 @@ In [Fuseki](http://ilearn.privatedmz:3030/dataset.html), tab `query`:
 * Type the following query (example): `DROP GRAPH <http://www.example.com/termenlijst/>` or for the default graph: `DROP DEFAULT`.
 * Execute the query ("Run" arrow to the right).
 * Initial graphs that were deleted this way: `http://skos.um.es/unescothes/`, `http://zbw.eu/stw/`.
-
 
 ## Update a vocabulary in Fuseki
 

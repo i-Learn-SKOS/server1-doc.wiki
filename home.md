@@ -30,6 +30,32 @@ tools and apps used or created by IDLab, in the context of the  i-Learn project.
 * [Running docker(s)](running-dockers)
 * Optional: [Installation (VocBench3)](installation-vocbench3)
 
+## A quick checklist for deployment
+
+### Update of the dataset for the current SKOS api version
+(Consult [Modifying the dataset](modifying-dataset) for details)
+
+Update into the latest dataset of Fuseki:
+- Delete the applicable old graphs from the `skosmos` dataset of Fuseki.
+- Upload the applicable new graphs into the `skosmos` dataset of Fuseki (usually at least the conceptscheme `combined-inferred.ttl` found in the current version of the conceptschemes repo).
+
+### Update of the dataset for a new SKOS api version
+(Consult [Modifying the dataset](modifying-dataset) for details)
+
+Duplicate the current latest dataset of Fuseki into a new dataset (for what is now becoming the previous version) and update the latest dataset of Fuseki:
+- Create a new dataset `skosmosVx` (where x is the ***previous*** version) in Fuseki as documented in [Modifying the dataset](modifying-dataset).
+  Choose Dataset type `Persistent (TDB2)`.
+- Upload the graphs corresponding to version x in the dataset `skosmosVx` (they should be equal to those currently present in the `skosmos` dataset).
+- Delete the applicable old graphs from the `skosmos` dataset of Fuseki.
+- Upload the applicable new graphs into the `skosmos` dataset of Fuseki (usually at least the conceptscheme `combined-inferred.ttl` found in the current version of the conceptschemes repo).
+
+### Deploy the SKOS api application
+- Make sure a new Docker image for the application is ready in the SKOS api repo.
+- Follow the instructions in [Running docker(s)](running-dockers) to update and start a Docker container from this image.
+ 
+
+
+
 ## User guides
 
 * Optional: [Using VocBench3](using-vocbench3)
