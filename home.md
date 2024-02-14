@@ -14,7 +14,7 @@ tools and apps used or created by IDLab, in the context of the  i-Learn project.
 
 > Next to the production server described above, there is also a development server.
 > Replace all occurrences of **ilearn** with **ilearn-dev** when using the development server.
-> One thing will work on the development server: URI dereferencing of concepts defined in the namespace `http://ilearn.ilabt.imec.be`.
+> One thing will *not* work on the development server: URI dereferencing of concepts defined in the namespace `http://ilearn.ilabt.imec.be` (such as icons).
 > These will go to the production server anyway...
 > 
 ## Installation and setup
