@@ -26,6 +26,7 @@ tools and apps used or created by IDLab, in the context of the  i-Learn project.
 * [Setting up Linked Data Publising (Skosmos)](setting-up-linked-data-publishing)
 * [Setting up a Public SPARQL Endpoint (Skosmos)](setting-public-sparql-endpoint)
 * [Modifying the dataset](modifying-dataset)
+* [The final dataset](final-datasets)
 * [Installation (docker)](installation-docker)
 * [Running docker(s)](running-dockers)
 * Optional: [Installation (VocBench3)](installation-vocbench3)
